@@ -1,0 +1,19 @@
+# Commit öncesi otomatik kalite kontrolü.
+# Kurulum (bir kez):  pre-commit install
+# Elle tüm dosyalarda:  pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff           # lint (otomatik düzeltme ile)
+        args: [--fix]
+      - id: ruff-format    # formatlama
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.14.1
+    hooks:
+      - id: mypy           # statik tip kontrolü (yalnızca framework/)
+        files: ^framework/
+        additional_dependencies:
+          - pydantic
+          - types-PyYAML

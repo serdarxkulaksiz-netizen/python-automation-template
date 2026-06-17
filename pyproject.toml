@@ -1,0 +1,105 @@
+# ============================================================================
+# Kurumsal Test Otomasyon Framework Çekirdeği — proje tanımı
+# ----------------------------------------------------------------------------
+# Bu dosya hem `uv` hem de `pip` ile çalışır (PEP 621 standardı).
+#   - uv ile  :  uv sync          (uv.lock'tan birebir aynı ortam)
+#   - pip ile :  pip install -e ".[dev]"
+# Tüm araç ayarları (pytest, ruff, mypy, coverage) tek yerde toplanmıştır.
+# ============================================================================
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "automation-framework"
+version = "0.1.0"
+description = "Java/Selenium'dan Python/Playwright+Appium'a geçiş için kurumsal test otomasyon çekirdeği"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+
+# --- Çalışma zamanı bağımlılıkları (testleri koşmak için gerekenler) -------
+dependencies = [
+    "pytest>=8.0",
+    "playwright>=1.49",          # web otomasyonu
+    "httpx>=0.28",               # API istemcisi
+    "Appium-Python-Client>=4.0", # mobil (Appium / Visiumfarm); selenium'u da getirir
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",    # tip güvenli config (.env)
+    "allure-pytest>=2.13",       # Allure raporlama
+    "pytest-xdist>=3.6",         # paralel test (-n auto)
+    "pytest-rerunfailures>=14.0",# flaky testleri tekrar dene (--reruns)
+    "PyYAML>=6.0",               # cihaz profillerini JSON/YAML okuyabilmek için
+]
+
+[project.optional-dependencies]
+# --- Geliştirme / kalite araçları ------------------------------------------
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.14",
+    "pre-commit>=4.0",
+    "pytest-httpserver>=1.1",    # API testleri için LOKAL stub sunucu (dış servise bağımlılık yok)
+    "types-PyYAML",              # mypy için tip bilgisi
+]
+
+# Hatchling'e hangi paketlerin import edilebilir olacağını söyler.
+[tool.hatch.build.targets.wheel]
+packages = ["framework", "pages"]
+
+# ============================================================================
+# pytest
+# ============================================================================
+[tool.pytest.ini_options]
+# pythonpath = "." sayesinde `pip install` yapmadan da `from framework...`
+# ve `from pages...` importları çalışır (clone → çalıştır kolaylığı).
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--alluredir=allure-results",  # Allure ham sonuçları buraya yazılır
+]
+markers = [
+    "web: Playwright web testleri",
+    "api: httpx API testleri",
+    "mobile: Appium / Visiumfarm mobil testleri",
+    "smoke: hızlı duman testleri (kritik yol)",
+    "regression: geniş kapsamlı regresyon testleri",
+]
+
+# ============================================================================
+# ruff (lint + format)
+# ============================================================================
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+# E501 (satır uzunluğu) formatter tarafından yönetilir; çift uyarı olmasın.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["framework", "pages"]
+
+# ============================================================================
+# mypy (statik tip kontrolü)
+# ============================================================================
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true   # appium/allure gibi tip stub'ı olmayan paketler için
+files = ["framework"]
+
+# ============================================================================
+# coverage (opsiyonel: pytest --cov ile)
+# ============================================================================
+[tool.coverage.run]
+source = ["framework", "pages"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

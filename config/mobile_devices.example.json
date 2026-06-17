@@ -1,0 +1,28 @@
+{
+  "_comment": "ÖRNEK cihaz profilleri. Bu dosyayı 'config/mobile_devices.json' olarak kopyalayın ve doldurun. Gerçek dosya .gitignore'dadır (vf:accessKey içerebilir). Profil adı .env'deki DEVICE_PROFILE ile eşleşir.",
+  "ios": {
+    "iphone_15_pro": {
+      "appium:deviceName": "iPhone 15 Pro",
+      "appium:udid": "00008130-000270563408001C",
+      "platformName": "iOS",
+      "appium:platformVersion": "17.0.3",
+      "appium:automationName": "XCUITest",
+      "appium:noReset": true,
+      "appium:bundleId": "<bundleId>",
+      "vf:accessKey": "<username>:<accessKey>"
+    }
+  },
+  "android": {
+    "android_example": {
+      "appium:deviceName": "<deviceName>",
+      "appium:udid": "<udid>",
+      "platformName": "Android",
+      "appium:platformVersion": "<version>",
+      "appium:automationName": "UiAutomator2",
+      "appium:noReset": true,
+      "appium:appPackage": "<appPackage>",
+      "appium:appActivity": "<appActivity>",
+      "vf:accessKey": "<username>:<accessKey>"
+    }
+  }
+}

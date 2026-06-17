@@ -1,0 +1,5 @@
+"""Konfigürasyon paketi — pydantic-settings tabanlı tek kaynak."""
+
+from framework.config.settings import Settings, get_settings
+
+__all__ = ["Settings", "get_settings"]

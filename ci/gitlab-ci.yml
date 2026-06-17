@@ -1,0 +1,28 @@
+# ÖRNEK / SCAFFOLD — Faz 2. Bugün aktif DEĞİLDİR.
+# Repo GitLab'e taşınınca bu dosyayı köke ".gitlab-ci.yml" olarak kopyalayın.
+
+stages:
+  - lint
+  - test
+
+default:
+  image: mcr.microsoft.com/playwright/python:v1.49.0-noble
+  before_script:
+    - pip install uv
+    - uv sync --extra dev
+
+lint:
+  stage: lint
+  script:
+    - uv run ruff check .
+    - uv run mypy framework
+
+test:
+  stage: test
+  script:
+    - uv run playwright install chromium
+    - uv run pytest -m "web or api"
+  artifacts:
+    when: always
+    paths:
+      - allure-results

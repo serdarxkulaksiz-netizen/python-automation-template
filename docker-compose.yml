@@ -1,0 +1,18 @@
+# Testleri konteyner içinde çalıştırmak için.
+#   docker compose run --rm tests
+# Sonuçlar host'taki allure-results/ ve artifacts/ klasörlerine yazılır.
+
+services:
+  tests:
+    build: .
+    command: pytest -m "web or api"
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./artifacts:/app/artifacts
+
+  # --- Opsiyonel (Faz 2): mobil için Appium servisi -------------------------
+  # Gerçek cihaz/emülatör erişimi konteynerde karmaşıktır; örnek olarak bırakıldı.
+  # appium:
+  #   image: appium/appium:latest
+  #   ports:
+  #     - "4723:4723"

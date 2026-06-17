@@ -1,0 +1,35 @@
+// ÖRNEK / SCAFFOLD — Faz 2. Bugün aktif DEĞİLDİR.
+// Kullanmak için bu dosyayı repo köküne taşıyın ya da Jenkins job'unda bu yolu gösterin.
+pipeline {
+    agent any
+    options { timestamps() }
+
+    stages {
+        stage('Setup') {
+            steps {
+                sh 'pip install uv'
+                sh 'uv sync --extra dev'
+                sh 'uv run playwright install --with-deps chromium'
+            }
+        }
+        stage('Lint') {
+            steps {
+                sh 'uv run ruff check .'
+                sh 'uv run mypy framework'
+            }
+        }
+        stage('Test (web + api)') {
+            steps {
+                sh 'uv run pytest -m "web or api"'
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'allure-results/**', allowEmptyArchive: true
+            // Allure Jenkins eklentisi kuruluysa:
+            // allure includeProperties: false, results: [[path: 'allure-results']]
+        }
+    }
+}

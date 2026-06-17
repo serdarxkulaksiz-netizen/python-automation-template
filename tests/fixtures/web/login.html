@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  Lokal, deterministik örnek login sayfası.
+  Dış servise bağımlı olmamak için repoya gömülüdür; web testi bunu file:// ile açar.
+  Geçerli kimlik:  kullanıcı = testuser  /  parola = Passw0rd!
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Örnek Giriş</title>
+  </head>
+  <body>
+    <h1>Örnek Giriş Sayfası</h1>
+
+    <form id="login-form" autocomplete="off">
+      <div>
+        <label for="username">Kullanıcı adı</label>
+        <input id="username" name="username" type="text" />
+      </div>
+      <div>
+        <label for="password">Parola</label>
+        <input id="password" name="password" type="password" />
+      </div>
+      <button type="submit">Giriş yap</button>
+    </form>
+
+    <!-- Playwright get_by_test_id varsayılan olarak data-testid kullanır -->
+    <p data-testid="message"></p>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const message = document.querySelector('[data-testid="message"]');
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        if (user === "testuser" && pass === "Passw0rd!") {
+          message.textContent = "Giriş başarılı";
+        } else {
+          message.textContent = "Geçersiz kullanıcı adı veya parola";
+        }
+      });
+    </script>
+  </body>
+</html>

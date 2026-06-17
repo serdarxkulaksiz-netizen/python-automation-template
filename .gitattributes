@@ -1,0 +1,24 @@
+# Satır sonu normalizasyonu — Mac/Linux ile Windows arasında "CRLF/LF" kaosunu önler.
+# Repo'da her şey LF tutulur; checkout sırasında Windows'a özel dosyalar CRLF olur.
+
+* text=auto eol=lf
+
+# Windows'a özgü script'ler CRLF olmalı
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Unix script'leri LF olmalı (Windows'ta düzenlense bile)
+*.sh    text eol=lf
+
+# İkili dosyalar — dokunma
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webm  binary
+*.mp4   binary
+*.zip   binary
+*.apk   binary
+*.ipa   binary
